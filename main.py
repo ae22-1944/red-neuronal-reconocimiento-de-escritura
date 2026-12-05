@@ -108,7 +108,7 @@ def preprocesar_imagen(ruta):
         recorte = arr[
             filas.min() : filas.max() + 1, columnas.min() : columnas.max() + 1
         ]
-        lado = int(round(max(recorte.shape) * 28 / 20))
+        lado = round(max(recorte.shape) * 28 / 20)
         cuadro = np.zeros((lado, lado), dtype=np.float32)
         y0 = (lado - recorte.shape[0]) // 2
         x0 = (lado - recorte.shape[1]) // 2
@@ -161,7 +161,7 @@ def predecir_y_mostrar(modelo, muestras):
     # cuadricula
     columnas = 10
     filas = int(np.ceil(total / columnas))
-    fig, ejes = plt.subplots(filas, columnas, figsize=(columnas * 1.6, filas * 1.9))
+    _, ejes = plt.subplots(filas, columnas, figsize=(columnas * 1.6, filas * 1.9))
     ejes = np.array(ejes).reshape(-1)
     for i, ax in enumerate(ejes):
         ax.axis("off")
